@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lennaert van Dijke - Senior Product Manager specializing in RFID technology and retail innovation.">
+    <meta name="author" content="Lennaert van Dijke">
+    <meta property="og:title" content="Lennaert van Dijke">
+    <meta property="og:description" content="Senior Product Manager | RFID Technology">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lennaert.nu">
+    <link rel="canonical" href="https://lennaert.nu">
+    <link rel="alternate" hreflang="en" href="https://lennaert.nu">
+    <link rel="alternate" hreflang="sv" href="https://lennaert.nu/sv">
+    <title>Lennaert van Dijke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --ink-soft: #4a4a4a;
+            --ink-muted: #8a8a8a;
+            --paper: #fefefe;
+            --signal: #2d5a7b;
+            --signal-soft: rgba(45, 90, 123, 0.08);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 18px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle signal wave pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 800px 400px at 20% 30%, var(--signal-soft) 0%, transparent 70%),
+                radial-gradient(ellipse 600px 300px at 80% 70%, var(--signal-soft) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 540px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Avatar with signal rings */
+        .avatar-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 3rem;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            border: 1px solid var(--signal);
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulse-ring 4s ease-out infinite;
+        }
+
+        .avatar-ring:nth-child(1) {
+            inset: -20px;
+            animation-delay: 0s;
+        }
+
+        .avatar-ring:nth-child(2) {
+            inset: -45px;
+            animation-delay: 1s;
+        }
+
+        .avatar-ring:nth-child(3) {
+            inset: -70px;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                opacity: 0.4;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--signal-soft), #e8e8e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar-placeholder {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--signal);
+            letter-spacing: 0.05em;
+        }
+
+        .name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+            color: var(--ink);
+        }
+
+        .title {
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--signal);
+            margin: 0 auto 2.5rem;
+            opacity: 0.5;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--ink-soft);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+
+        .link:hover {
+            color: var(--signal);
+        }
+
+        .link svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.5;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .lang-switch a {
+            color: var(--ink-muted);
+            text-decoration: none;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .lang-switch a:hover {
+            color: var(--signal);
+        }
+
+        .lang-switch .active {
+            color: var(--ink);
+        }
+
+        footer {
+            position: fixed;
+            bottom: 2rem;
+            font-size: 0.7rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 600px) {
+            html {
+                font-size: 16px;
+            }
+
+            .name {
+                font-size: 2.2rem;
+            }
+
+            .avatar-container {
+                width: 130px;
+                height: 130px;
+            }
+
+            .avatar {
+                width: 130px;
+                height: 130px;
+            }
+
+            .avatar-placeholder {
+                font-size: 2.8rem;
+            }
+
+            .links {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="lang-switch">
+        <a href="/" class="active">EN</a>
+        <span style="color: var(--ink-muted);">/</span>
+        <a href="/sv.html">SV</a>
+    </nav>
+
+    <main class="container">
+        <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-ring"></div>
+            <div class="avatar-ring"></div>
+            <div class="avatar">
+                 <img src="/img/lennie.png" alt="Lennaert van Dijke">
+            </div>
+        </div>
+
+        <h1 class="name">Lennaert van Dijke</h1>
+        <p class="title">Senior Product Manager</p>
+
+        <div class="divider"></div>
+
+        <p class="tagline">Building the future of retail through RFID innovation</p>
+
+        <nav class="links">
+            <a href="https://www.linkedin.com/in/lennaertvd" class="link" rel="noopener" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect x="2" y="9" width="4" height="12"/>
+                    <circle cx="4" cy="4" r="2"/>
+                </svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/lennaert" class="link" rel="noopener" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                GitHub
+            </a>
+        </nav>
+    </main>
+
+    <footer>
+        Lennaert van Dijke - Sverige - <a href="mailto:Lennaert@Lennaert.nu">Lennaert@Lennaert.nu</a>
+    </footer>
+</body>
+</html>
